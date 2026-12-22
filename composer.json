@@ -1,0 +1,7 @@
+{
+    "name": "simplesellerapps/emails-unlimited",
+    "description": "Emailing Unlimited server API and contact sync client",
+    "license": "MIT",
+    "require": { "php": ">=8.3", "ext-curl": "*", "ext-json": "*" },
+    "autoload": { "psr-4": { "EmailsUnlimited\\": "src/" } }
+}
