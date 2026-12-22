@@ -16,6 +16,9 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self, status, obj):
         body = json.dumps(obj).encode()
         self.send_response(status)
+        # This HTTP/1.0 fixture serves one request per socket. An immediate retry
+        # must not reuse the connection while the server is closing it.
+        self.send_header("Connection", "close")
         self.send_header("Content-Type", "application/problem+json" if status >= 400 else "application/json")
         self.send_header("Content-Length", str(len(body)))
         if status == 429:
