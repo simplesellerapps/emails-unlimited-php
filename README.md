@@ -8,7 +8,7 @@ Run in your project root. Save the example in examples/upsert.php.
 
 ```sh
 composer config repositories.emails-unlimited vcs https://github.com/simplesellerapps/emails-unlimited-php.git
-composer require simplesellerapps/emails-unlimited:v0.1.0
+composer require simplesellerapps/emails-unlimited:v0.1.1
 ```
 
 ## Sync one contact
@@ -51,7 +51,7 @@ $campaigns = $client->call('campaigns.list');
 
 Small batches run in order, one request per contact. Processing stops on the first error. Previous writes remain saved. Use a unique key for each change and reuse it with the identical row when resuming within 24 hours. Use **Imports & Migration** for large lists.
 
-The iterator fetches one page at a time. Available filters are `tag`, `filter`, `q`, `page` and `limit` (1–250). Concurrent updates may move entries between pages.
+The iterator fetches one page at a time. Its numeric keys continue across pages, so `iterator_to_array` retains every row. Available filters are `tag`, `filter`, `q`, `page` and `limit` (1–250). Concurrent updates may move entries between pages.
 
 ## Handle errors
 

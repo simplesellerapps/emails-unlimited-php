@@ -39,7 +39,10 @@ final class Contacts
         $filters += ['page' => 1, 'limit' => 50];
         do {
             $rows = $this->list($filters);
-            yield from $rows;
+            // Keep keys increasing across pages for iterator_to_array().
+            foreach ($rows as $row) {
+                yield $row;
+            }
             ++$filters['page'];
         } while (count($rows) === $filters['limit']);
     }

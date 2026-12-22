@@ -9,6 +9,8 @@ $rows = $client->contacts->upsertMany([
 if (array_column($rows, 'id') !== ['ct_retry', 'ct_second']) throw new Exception('Unexpected bulk result');
 $all = iterator_to_array($client->contacts->each(['tag' => 'trial & vip', 'limit' => 1]), false);
 if (array_column($all, 'id') !== ['ct_1']) throw new Exception('Unexpected pagination');
+$pages = iterator_to_array($client->contacts->each(['tag' => 'multiple', 'limit' => 1]));
+if (array_column($pages, 'id') !== ['ct_1', 'ct_2']) throw new Exception('Collecting pages overwrote a contact');
 if ($client->call('campaigns.get', ['id' => 'cmp_42'])['id'] !== 'cmp_42') throw new Exception('Wrong ID');
 try {
     $client->contacts->upsert(['email' => 'invalid']);

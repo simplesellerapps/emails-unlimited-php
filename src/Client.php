@@ -49,7 +49,7 @@ final class Client
             'Authorization: Bearer ' . $this->key,
             'Api-Version: ' . Routes::VERSION,
             'Accept: application/json, application/problem+json',
-            'User-Agent: platform-php/0.1.0 (PHP ' . PHP_VERSION . ')',
+            'User-Agent: platform-php/0.1.1 (PHP ' . PHP_VERSION . ')',
         ];
         $body = $key = null;
         if ($verb === 'POST') {
