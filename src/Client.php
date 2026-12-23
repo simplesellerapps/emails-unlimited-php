@@ -38,6 +38,9 @@ final class Client
     public function call(string $operation, array $input = [], ?string $idempotencyKey = null): mixed
     {
         [$verb, $path] = Routes::ALL[$operation] ?? throw new InvalidArgumentException('Unknown API operation');
+        if ($operation === 'contacts.create' && ($input['properties'] ?? null) === []) {
+            $input['properties'] = (object) [];
+        }
         if (str_contains($path, '{id}')) {
             if (!preg_match('/\A[a-zA-Z0-9_-]+\z/', $input['id'] ?? '')) {
                 throw new InvalidArgumentException('Invalid or missing id');
@@ -49,7 +52,7 @@ final class Client
             'Authorization: Bearer ' . $this->key,
             'Api-Version: ' . Routes::VERSION,
             'Accept: application/json, application/problem+json',
-            'User-Agent: platform-php/0.1.1 (PHP ' . PHP_VERSION . ')',
+            'User-Agent: platform-php/0.2.0 (PHP ' . PHP_VERSION . ')',
         ];
         $body = $key = null;
         if ($verb === 'POST') {
@@ -97,6 +100,10 @@ final class Client
                     if (($payload['ok'] ?? false) !== true || ($payload['operation'] ?? '') !== $operation
                         || !array_key_exists('data', $payload)) {
                         throw new SdkException('Unexpected API response', $key);
+                    }
+                    if ($operation === 'contacts.create' && array_key_exists('properties', $input)
+                        && !is_array($payload['data']['properties'] ?? null)) {
+                        throw new SdkException('Server did not return contact properties', $key);
                     }
                     return $payload['data'];
                 }
